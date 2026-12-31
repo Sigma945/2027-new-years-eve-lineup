@@ -14,20 +14,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
 main{flex:1;position:relative;background:#000;border-radius:10px;overflow:hidden}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 footer{display:flex;gap:8px;flex:none;overflow-x:auto;padding:3px}
-#ask{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.75)}
-#ask button{background:#fff;border-color:#fff;color:#17191c;font-weight:700}
-#ask #skip{background:none;border-color:#888;color:#fff;font-weight:500}
+#exit{position:absolute;top:8px;right:8px;z-index:1;background:rgba(0,0,0,.65);border-color:#888;color:#fff}
+body.big{padding:0;gap:0}body.big nav,body.big footer{display:none}body.big main{position:fixed;inset:0;z-index:9;border-radius:0}
+@media (orientation:portrait) and (pointer:coarse){body.big main{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:top left}}
 #local{position:absolute;inset:0;margin:0;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#000;color:#fff}
 [hidden]{display:none!important}
 </style><script>const theme=()=>{let t;try{t=localStorage.getItem("nye-theme")}catch{}if(t==="light"||t==="dark")document.documentElement.dataset.t=t;else delete document.documentElement.dataset.t};theme();addEventListener('storage',theme)</script></head><body>
 <nav id="tabs" aria-label="選擇場次"></nav>
 <main><iframe id="yt" title="直播畫面" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <p id="local" hidden>直接開啟電腦裡的檔案時，YouTube 會顯示錯誤 153。<br>請部署到網站後再播放。</p>
-<div id="ask" hidden><button id="go" type="button">⛶ 點一下進入全螢幕</button><button id="skip" type="button">先不用</button></div></main>
+<button id="exit" type="button" hidden>✕ 離開全螢幕</button></main>
 <footer>
-<a class="btn" id="big" target="_top">⛶ 放大</a>
-<button id="full" type="button">⛶ 全螢幕</button>
 <a class="btn" id="back" href="./">← 回轉台表</a>
+<button id="big" type="button">⛶ 放大</button>
 <button id="alt" type="button"></button>
 <a class="btn" id="out" target="_blank" rel="noopener">在 YouTube 開啟</a>
 </footer>
@@ -45,7 +44,6 @@ const load=play=>{const [who,v]=cur.v[k];
  const f=$('yt');const url='https://www.youtube.com/embed/'+v+'?playsinline=1'+(play?'&autoplay=1':'');
  if(location.protocol!=='file:')f.contentWindow?f.contentWindow.location.replace(url):f.src=url;
  $('out').href='https://www.youtube.com/watch?v='+v;
- $('big').href='player.html?full=1#'+cur.id;
  $('alt').hidden=cur.v.length<2;
  if(cur.v.length>1){$('alt').textContent='換來源';$('alt').title='目前：'+who}
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id))};
@@ -55,15 +53,18 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dat
 $('alt').onclick=()=>{k=(k+1)%cur.v.length;load(true)};
 addEventListener('hashchange',()=>pick(location.hash.slice(1),true));
 document.body.classList.toggle('embed',embed);
-$('big').hidden=!embed;$('back').hidden=embed;
+$('back').hidden=embed;
 const R=document.documentElement,can=!!(document.fullscreenEnabled&&R.requestFullscreen);
-const enter=()=>R.requestFullscreen().catch(()=>{});
-$('full').hidden=embed||!can;
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():enter();
-document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'離開全螢幕':'⛶ 全螢幕';if(document.fullscreenElement)$('ask').hidden=true});
-$('ask').hidden=!(q.has('full')&&can&&!embed);
-$('go').onclick=()=>{$('ask').hidden=true;enter()};
-$('skip').onclick=()=>$('ask').hidden=true;
+const big=on=>{document.body.classList.toggle('big',on);$('exit').hidden=!on};
+const leave=()=>{big(false);try{screen.orientation.unlock()}catch{}};
+$('big').onclick=async()=>{
+ if(!can){if(embed)top.location.href=new URL('player.html?full=1#'+cur.id,location.href);else big(true);return}
+ big(true);
+ try{await R.requestFullscreen()}catch{return}
+ try{await screen.orientation.lock('landscape')}catch{}};
+$('exit').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();leave()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)leave()});
+if(q.has('full')&&!embed)big(true);
 if(location.protocol==='file:'){$('local').hidden=false;$('yt').hidden=true}
 pick(location.hash.slice(1),q.has('full'));
 }</script></body></html>
