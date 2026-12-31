@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>跨年直播播放器｜2027跨年卡司</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f2f3,#17191c);--line:light-dark(#c3c7cc,#4a4f56);--ink:light-dark(#1d1f22,#ececec);--hot:light-dark(#1d5a96,#8dbbe8);--on:light-dark(#fff,#17191c)}
+:root[data-t=light]{color-scheme:light}:root[data-t=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;min-height:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;gap:8px;padding:8px}
+body.embed{padding:0}
+nav{display:flex;gap:8px;overflow-x:auto;flex:none;padding:3px}
+button,.btn{flex:none;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:none;color:var(--ink);font-weight:500;font-size:15px;line-height:38px;font-family:inherit;white-space:nowrap;text-decoration:none;cursor:pointer}
+button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+main{flex:1;position:relative;background:#000;border-radius:10px;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{display:flex;gap:8px;flex:none;overflow-x:auto;padding:3px}
+#ask{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.75)}
+#ask button{background:#fff;border-color:#fff;color:#17191c;font-weight:700}
+#ask #skip{background:none;border-color:#888;color:#fff;font-weight:500}
+#local{position:absolute;inset:0;margin:0;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#000;color:#fff}
+[hidden]{display:none!important}
+</style><script>const theme=()=>{let t;try{t=localStorage.getItem("nye-theme")}catch{}if(t==="light"||t==="dark")document.documentElement.dataset.t=t;else delete document.documentElement.dataset.t};theme();addEventListener('storage',theme)</script></head><body>
+<nav id="tabs" aria-label="選擇場次"></nav>
+<main><iframe id="yt" title="直播畫面" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p id="local" hidden>直接開啟電腦裡的檔案時，YouTube 會顯示錯誤 153。<br>請部署到網站後再播放。</p>
+<div id="ask" hidden><button id="go" type="button">⛶ 點一下進入全螢幕</button><button id="skip" type="button">先不用</button></div></main>
+<footer>
+<a class="btn" id="big" target="_top">⛶ 放大</a>
+<button id="full" type="button">⛶ 全螢幕</button>
+<a class="btn" id="back" href="./">← 回轉台表</a>
+<button id="alt" type="button"></button>
+<a class="btn" id="out" target="_blank" rel="noopener">在 YouTube 開啟</a>
+</footer>
+<script>{
+const C=[
+{id:'tp',n:'台北',v:[['臺北市政府','CxXm4gmvFmE'],['中視新聞','u50KS2eRr2M']]},
+{id:'ty',n:'桃園',v:[['中視新聞','zPhqwstPvJU']]},
+{id:'hc',n:'大新竹',v:[['新竹縣政府','0ha4RoP9cfY'],['東森新聞','qi_4frDdrHA']]},
+{id:'tc',n:'台中水湳',v:[['三立新聞網','ARreFcj_WFk']]},
+{id:'tn',n:'台南',v:[['TVBS NEWS','sKKEEsO1cRU']]},
+{id:'lb',n:'台中麗寶',v:[['三立新聞網','reytmFj6WWA']]}];
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),embed=q.has('embed');
+let cur,k=0;
+const load=play=>{const [who,v]=cur.v[k];
+ const f=$('yt');const url='https://www.youtube.com/embed/'+v+'?playsinline=1'+(play?'&autoplay=1':'');
+ if(location.protocol!=='file:')f.contentWindow?f.contentWindow.location.replace(url):f.src=url;
+ $('out').href='https://www.youtube.com/watch?v='+v;
+ $('big').href='player.html?full=1#'+cur.id;
+ $('alt').hidden=cur.v.length<2;
+ if(cur.v.length>1){$('alt').textContent='換來源';$('alt').title='目前：'+who}
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id))};
+const pick=(id,play)=>{const c=C.find(x=>x.id===id)||C[0];if(c===cur)return;cur=c;k=0;load(play)};
+$('tabs').innerHTML=C.map(c=>`<button type="button" data-id="${c.id}">${c.n}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.id,true);history.replaceState(null,'','#'+cur.id)};
+$('alt').onclick=()=>{k=(k+1)%cur.v.length;load(true)};
+addEventListener('hashchange',()=>pick(location.hash.slice(1),true));
+document.body.classList.toggle('embed',embed);
+$('big').hidden=!embed;$('back').hidden=embed;
+const R=document.documentElement,can=!!(document.fullscreenEnabled&&R.requestFullscreen);
+const enter=()=>R.requestFullscreen().catch(()=>{});
+$('full').hidden=embed||!can;
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():enter();
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'離開全螢幕':'⛶ 全螢幕';if(document.fullscreenElement)$('ask').hidden=true});
+$('ask').hidden=!(q.has('full')&&can&&!embed);
+$('go').onclick=()=>{$('ask').hidden=true;enter()};
+$('skip').onclick=()=>$('ask').hidden=true;
+if(location.protocol==='file:'){$('local').hidden=false;$('yt').hidden=true}
+pick(location.hash.slice(1),q.has('full'));
+}</script></body></html>
