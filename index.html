@@ -101,5 +101,5 @@ const setRegion=r=>{if(r===region)return;const w=$('player').contentWindow;
 $('region').onclick=v=>{const b=v.target.closest('button');if(!b)return;setRegion(b.dataset.r);history.replaceState(null,'',b.dataset.r==='tw'?location.pathname+location.search:'#'+b.dataset.r)};
 const fromHash=()=>{const r=location.hash.slice(1);setRegion(r==='jp'||r==='kr'?r:'tw')};
 addEventListener('hashchange',fromHash);fromHash();
-fetch('link.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>document.querySelectorAll('[data-link]').forEach(a=>{const u=d.official[a.dataset.link];if(u)a.href=u;else a.hidden=true})).catch(()=>document.querySelectorAll('[data-link]').forEach(a=>a.hidden=true));
+fetch('link.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>document.querySelectorAll('[data-link]').forEach(a=>{const u=d.official[a.dataset.link];if(/^https:\/\//i.test(u))a.href=u;else a.hidden=true})).catch(()=>document.querySelectorAll('[data-link]').forEach(a=>a.hidden=true));
 }</script></body></html>
