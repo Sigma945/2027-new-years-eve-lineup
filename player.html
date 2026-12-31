@@ -6,7 +6,7 @@
 *{box-sizing:border-box;min-width:0;min-height:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;gap:8px;padding:8px}
-body.embed{padding:0}
+body.embed{padding:0}body.embed nav{display:none}
 nav{display:flex;gap:8px;overflow-x:auto;flex:none;padding:3px}
 button,.btn{flex:none;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:none;color:var(--ink);font-weight:500;font-size:15px;line-height:38px;font-family:inherit;white-space:nowrap;text-decoration:none;cursor:pointer}
 button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:700}
@@ -38,6 +38,7 @@ const load=play=>{const {name:who,url:src}=cur.sources[k],v=yid(src);
  const f=$('yt');const url='https://www.youtube.com/embed/'+v+'?playsinline=1'+(play?'&autoplay=1':'');
  if(location.protocol!=='file:')f.contentWindow?f.contentWindow.location.replace(url):f.src=url;
  $('out').href='https://www.youtube.com/watch?v='+v;
+ $('back').href='./#'+cur.id;
  $('alt').hidden=cur.sources.length<2;
  if(cur.sources.length>1){$('alt').textContent='換來源';$('alt').title='目前：'+who}
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id));
@@ -64,5 +65,5 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 if(q.has('full')&&!embed)big(true);
 if(location.protocol==='file:'){$('local').hidden=false;$('yt').hidden=true}
 if(!C.length&&location.protocol!=='file:'){$('local').textContent='讀不到播放清單（link.json），請重新整理。';$('local').hidden=false;$('yt').hidden=true}
-pick(location.hash.slice(1),q.has('full'));
+pick(location.hash.slice(1),q.has('full')||q.has('auto'));
 })();</script></body></html>
