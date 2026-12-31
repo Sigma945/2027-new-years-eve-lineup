@@ -1,0 +1,15 @@
+{
+ "stations": [
+  {"id": "tp", "name": "台北", "sources": [{"name": "臺北市政府", "url": "https://www.youtube.com/watch?v=CxXm4gmvFmE"}, {"name": "中視新聞", "url": "https://www.youtube.com/watch?v=u50KS2eRr2M"}]},
+  {"id": "ty", "name": "桃園", "sources": [{"name": "中視新聞", "url": "https://www.youtube.com/watch?v=zPhqwstPvJU"}]},
+  {"id": "hc", "name": "大新竹", "sources": [{"name": "新竹縣政府", "url": "https://www.youtube.com/watch?v=0ha4RoP9cfY"}, {"name": "東森新聞", "url": "https://www.youtube.com/watch?v=qi_4frDdrHA"}]},
+  {"id": "tc", "name": "台中水湳", "sources": [{"name": "三立新聞網", "url": "https://www.youtube.com/watch?v=ARreFcj_WFk"}]},
+  {"id": "tn", "name": "台南", "sources": [{"name": "TVBS NEWS", "url": "https://www.youtube.com/watch?v=sKKEEsO1cRU"}]},
+  {"id": "lb", "name": "台中麗寶", "sources": [{"name": "三立新聞網", "url": "https://www.youtube.com/watch?v=reytmFj6WWA"}]}
+ ],
+ "official": {
+  "kohaku": "https://www.nhk.or.jp/kouhaku/",
+  "mbcOnAir": "https://onair.imbc.com/",
+  "catchplay": "https://www.catchplay.com/tw/ed-says/article-5232-eakujuop"
+ }
+}

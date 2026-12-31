@@ -30,27 +30,22 @@ body.big{padding:0;gap:0}body.big nav,body.big footer{display:none}body.big main
 <button id="alt" type="button"></button>
 <a class="btn" id="out" target="_blank" rel="noopener">在 YouTube 開啟</a>
 </footer>
-<script>{
-const C=[
-{id:'tp',n:'台北',v:[['臺北市政府','CxXm4gmvFmE'],['中視新聞','u50KS2eRr2M']]},
-{id:'ty',n:'桃園',v:[['中視新聞','zPhqwstPvJU']]},
-{id:'hc',n:'大新竹',v:[['新竹縣政府','0ha4RoP9cfY'],['東森新聞','qi_4frDdrHA']]},
-{id:'tc',n:'台中水湳',v:[['三立新聞網','ARreFcj_WFk']]},
-{id:'tn',n:'台南',v:[['TVBS NEWS','sKKEEsO1cRU']]},
-{id:'lb',n:'台中麗寶',v:[['三立新聞網','reytmFj6WWA']]}];
+<script>(async()=>{
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),embed=q.has('embed');
-let cur,k=0;
-const load=play=>{const [who,v]=cur.v[k];
+let cur,k=0,C=[];
+const yid=u=>(u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/)([\w-]{11})/)||[])[1];
+const load=play=>{const {name:who,url:src}=cur.sources[k],v=yid(src);
  const f=$('yt');const url='https://www.youtube.com/embed/'+v+'?playsinline=1'+(play?'&autoplay=1':'');
  if(location.protocol!=='file:')f.contentWindow?f.contentWindow.location.replace(url):f.src=url;
  $('out').href='https://www.youtube.com/watch?v='+v;
- $('alt').hidden=cur.v.length<2;
- if(cur.v.length>1){$('alt').textContent='換來源';$('alt').title='目前：'+who}
+ $('alt').hidden=cur.sources.length<2;
+ if(cur.sources.length>1){$('alt').textContent='換來源';$('alt').title='目前：'+who}
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id))};
-const pick=(id,play)=>{const c=C.find(x=>x.id===id)||C[0];if(c===cur)return;cur=c;k=0;load(play)};
-$('tabs').innerHTML=C.map(c=>`<button type="button" data-id="${c.id}">${c.n}</button>`).join('');
+const pick=(id,play)=>{if(!C.length)return;const c=C.find(x=>x.id===id)||C[0];if(c===cur)return;cur=c;k=0;load(play)};
+try{C=(await (await fetch('link.json',{cache:'no-cache'})).json()).stations}catch{}
+$('tabs').innerHTML=C.map(c=>`<button type="button" data-id="${c.id}">${c.name}</button>`).join('');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.id,true);history.replaceState(null,'','#'+cur.id)};
-$('alt').onclick=()=>{k=(k+1)%cur.v.length;load(true)};
+$('alt').onclick=()=>{k=(k+1)%cur.sources.length;load(true)};
 addEventListener('hashchange',()=>pick(location.hash.slice(1),true));
 document.body.classList.toggle('embed',embed);
 $('back').hidden=embed;
@@ -58,7 +53,7 @@ const R=document.documentElement,can=!!(document.fullscreenEnabled&&R.requestFul
 const big=on=>{document.body.classList.toggle('big',on);$('exit').hidden=!on};
 const leave=()=>{big(false);try{screen.orientation.unlock()}catch{}};
 $('big').onclick=async()=>{
- if(!can){if(embed)top.location.href=new URL('player.html?full=1#'+cur.id,location.href);else big(true);return}
+ if(!cur)return;if(!can){if(embed)top.location.href=new URL('player.html?full=1#'+cur.id,location.href);else big(true);return}
  big(true);
  try{await R.requestFullscreen()}catch{return}
  try{await screen.orientation.lock('landscape')}catch{}};
@@ -66,5 +61,6 @@ $('exit').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();l
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)leave()});
 if(q.has('full')&&!embed)big(true);
 if(location.protocol==='file:'){$('local').hidden=false;$('yt').hidden=true}
+if(!C.length&&location.protocol!=='file:'){$('local').textContent='讀不到播放清單（link.json），請重新整理。';$('local').hidden=false;$('yt').hidden=true}
 pick(location.hash.slice(1),q.has('full'));
-}</script></body></html>
+})();</script></body></html>
