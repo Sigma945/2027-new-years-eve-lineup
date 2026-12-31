@@ -38,7 +38,7 @@ section[data-only]{margin-top:24px}.cast{list-style:none;padding:0;margin-block:
 .shows article.onair{border-top-color:light-dark(#b84a00,#ffb066)}.onair h3 em{font-style:normal;font-size:13px;margin-left:8px;padding:2px 9px;border-radius:11px;background:light-dark(#b84a00,#ffb066);color:light-dark(#fff,#17191c)}#jp-state:empty{display:none}
 #live{padding-top:12px;padding-bottom:0}#live h2{margin-bottom:8px}.frame{container-type:inline-size;max-width:860px}#player{display:block;width:100%;height:calc(56.25cqw + 54px);border:0}.watch{margin-top:12px;min-height:40px}
 </style><script>try{const t=localStorage.getItem("nye-theme");if(t==="light"||t==="dark")document.documentElement.dataset.t=t}catch{}</script></head><body>
-<header><div class="top"><h1>2027跨年卡司</h1><div id="region" role="group" aria-label="切換地區"><button type="button" data-r="tw" aria-pressed="true">台灣</button><button type="button" data-r="jp" aria-pressed="false">日本</button><button type="button" data-r="kr" aria-pressed="false">韓國</button></div><button id="theme" type="button"></button></div><p class="sub" id="updated">資料整理於 12/31 16:00，現場可能提前或延後。</p></header>
+<header><div class="top"><h1>2027跨年卡司</h1><div id="region" role="group" aria-label="切換地區"><button type="button" data-r="tw" aria-pressed="true">台灣</button><button type="button" data-r="jp" aria-pressed="false">日本</button><button type="button" data-r="kr" aria-pressed="false">韓國</button></div><button id="theme" type="button"></button></div><p class="sub" id="updated">資料整理於 12/31 17:45，現場可能提前或延後。</p></header>
 <section class="tw" id="stations"><div class="scroll" id="st" role="group" aria-label="選擇場次"></div></section>
 <section id="live" hidden><div><h2 id="lt">直播</h2><div class="frame" id="tw-player"><iframe id="player" src="about:blank" title="跨年直播播放器" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <article class="card info" id="jp" hidden><h3>第 77 回 NHK 紅白歌合戰</h3><div class="when">台灣時間 18:20–22:45</div><small>日本時間 19:20–23:45，中間插播約 5 分鐘新聞</small>
@@ -116,7 +116,7 @@ const apply=()=>{const tw=region==='tw',c=tw?chosen():null;
  document.querySelectorAll('.tw').forEach(x=>x.hidden=!tw);$('live').hidden=tw&&!c;$('tw-player').hidden=!tw;$('jp').hidden=region!=='jp';$('kr').hidden=region!=='kr';
  document.querySelectorAll('[data-only]').forEach(x=>x.hidden=x.dataset.only!==region);
  $('lt').textContent=tw?(c?c.n+' 直播':'直播'):'收看方式';$('full').textContent=c?c.n+' 完整卡司':'各台完整卡司';
- $('updated').textContent=tw?'資料整理於 12/31 16:00，現場可能提前或延後。':'資料整理於 12/31 下午，播出時間以官方公告為準。';
+ $('updated').textContent=tw?'資料整理於 12/31 17:45，現場可能提前或延後。':'資料整理於 12/31 下午，播出時間以官方公告為準。';
  document.querySelectorAll('#region button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===region));
  document.querySelectorAll('#st button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===(c?c.id:'all')));
  shows();if(S.length)draw();
