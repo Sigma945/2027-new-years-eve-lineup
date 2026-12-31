@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>跨年轉台表</title>
+<meta name="claude:search" content="2026 年 12 月 31 日台灣跨年晚會的電視轉台表。選一個時間，就能看到各電視台當時輪到誰表演、下一組是誰，下面有各台完整卡司。淺灰底、白色卡片、藍色重點的版面，右上角可切換淺色或深色，也可稱為跨年節目表或電視轉播時刻表。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f2f3,#17191c);--up:light-dark(#fff,#24272b);--line:light-dark(#c3c7cc,#4a4f56);--ink:light-dark(#1d1f22,#ececec);--sub:light-dark(#5b6067,#a9aeb5);--hot:light-dark(#1d5a96,#8dbbe8);--on:light-dark(#fff,#17191c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-t=light][data-t]{color-scheme:light}:root[data-t=dark][data-t]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+section,header,footer{padding:28px max(4vw,16px)}section>*,header>*,footer>*{max-width:1180px;margin-inline:auto}
+header{padding-bottom:4px}h1{font-size:clamp(32px,6vw,50px);font-weight:900;line-height:1.1;margin-block:0 8px}
+h2{font-size:25px;font-weight:900;margin-block:0 6px}h3{font-size:19px;margin:0;line-height:1.35}p{margin-block:0 12px}
+.sub{color:var(--sub)}small{font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding-block:6px 14px}
+button{flex:none;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:500 16px/1 inherit;font-family:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:700}
+button.cur{border:2px solid var(--hot);color:var(--hot);font-weight:700}.head{display:flex;align-items:center;gap:12px}#t-now{position:relative;top:2px;min-height:0;height:26px;padding:0 10px;font-size:14px;border-radius:13px}#t-now,#t-now[aria-pressed]{background:light-dark(#b84a00,#ffb066);border-color:transparent;color:light-dark(#fff,#17191c);font-weight:700}#t-now::after{content:"";position:absolute;inset:-9px -6px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.top h1{margin:0}#theme{min-height:0;height:36px;padding:0 13px;font-size:15px;position:relative;display:flex;align-items:center;gap:6px}#theme::after{content:"";position:absolute;inset:-4px}#theme svg{width:16px;height:16px;fill:currentColor}
+.head h2{margin:0;font-size:clamp(21px,6vw,25px)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:12px}
+.card{background:var(--up);border-radius:12px;padding:16px}
+.tv{color:var(--hot);font-weight:700}.now{font-size:23px;font-weight:900;line-height:1.3;margin:10px 0 4px}
+.off{opacity:.72}.none{font-size:18px;font-weight:700}
+.up{background:var(--up)}
+.shows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 40px;margin-top:20px}
+ .shows article{border-top:3px solid var(--hot);padding-top:12px}
+ol{list-style:none;margin:10px 0 0;padding:0}ol li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:3px 0}ol span{color:var(--sub);font-variant-numeric:tabular-nums}
+a{color:var(--hot)}
+</style><script>try{const t=localStorage.getItem("nye-theme");if(t==="light"||t==="dark")document.documentElement.dataset.t=t}catch{}</script></head><body>
+<header><div class="top"><h1>2027跨年卡司</h1><button id="theme" type="button"></button></div><p class="sub">資料整理於 12/31 上午，現場可能提前或延後。</p></header>
+<section style="padding-top:12px"><div class="head"><h2 id="nt">目前時段卡司</h2><button id="t-now" aria-pressed="true">現在</button></div><div class="scroll" id="times"></div><div class="grid" id="now" aria-live="polite"></div></section>
+<section class="up"><h2>各台完整卡司</h2><p class="sub">左欄是表定時間；寫「順序」的只公布先後，沒有公布幾點。</p><div class="shows" id="shows"></div></section>
+<script>{
+const S=[
+{n:'台北',tv:'中視、中天綜合台',x:'MOD 也有，01:00 起重播',a:1140,z:1500,o:1,l:['八三夭','5566','THE phoenix（街舞）','Gummy B','孫盛希','小龍女','麋先生 MIXER','FRESUKI（街舞）','戴愛玲','YENA','A-Lin（倒數前壓軸）'],after:'盧廣仲（約 50 分鐘）'},
+{n:'桃園',tv:'中視新聞台、中天娛樂台',x:'中視菁采台也有；台號依序為 154、39、153',a:1140,z:1470,t:[[1140,'高爾宣 OSN'],[1160,'蕭景鴻（阿弟）'],[1180,'玖壹壹'],[1210,'蕭煌奇'],[1240,'U:NUS'],[1270,'鳳小岳＆壓克力柿子'],[1300,'楊乃文'],[1330,'蘇慧倫'],[1360,'安心亞'],[1380,'八三夭'],[1445,'GX（鼓鼓呂思緯、蕭秉治）']]},
+{n:'大新竹',tv:'民視第一台、東森戲劇台',x:'',a:1140,z:1470,t:[[1140,'香蕉哥哥'],[1170,'L!ght Girls'],[1203,'黃宇寒'],[1220,'呂士軒'],[1250,'郭家瑋'],[1280,'王齊麟'],[1310,'鼓鼓呂思緯'],[1340,'南珉貞'],[1370,'陳華'],[1400,'蕭煌奇'],[1430,'致詞、倒數'],[1440,'煙火'],[1445,'Ozone']]},
+{n:'台中水湳',tv:'台視、三立都會台',x:'三立綜合台、高點綜合台、TBC 台中資訊台、MOD 也有',a:1140,z:1500,t:[[1140,'理想混蛋，接著蔡亞露'],[1195,'TRASH'],[1225,'公館青少年'],[1250,'冰球樂團、陳忻玥、俞丞、CED、tiana、粗大Band'],[1330,'ARKis'],[1350,'孫淑媚'],[1370,'GENBLUE 幻藍小熊'],[1395,'周湯豪'],[1440,'煙火'],[1445,'美秀集團，接著寶寶熊、VEWS']]},
+{n:'台南',tv:'TVBS、民視台灣台',x:'TVBS 為 56 台；民視無線台 22:00 加入',a:1110,z:1470,u:1,l:['頌樂','申原昊','艾怡良','邱鋒澤','陳華','小宇宋念宇','康康','大支','AcQUA 源少年','ARKis','Saturnday','曾瑋中','Dena','玖壹壹（壓軸）']},
+{n:'台中麗寶',tv:'華視、三立台灣台',x:'三立台灣台（有線 29）22:00 起',a:1260,z:1500,o:1,l:['Breaking Bad Crew','F.F.O','PALLAS 帕拉斯','理想混蛋','冰球樂團','Karencici','孫淑媚（倒數前）'],after:'公館青少年、怕胖團'}];
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),$=i=>document.getElementById(i);
+const f=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const live=()=>{const m=Math.floor(Date.now()/6e4)+480-Math.floor(Date.UTC(2026,11,31)/6e4);return m>=1080&&m<1500?m:null};
+const T=[];for(let m=1140;m<1500;m+=30)T.push(m);T.splice(T.indexOf(1440)+1,0,1445);
+let pick=null,last=null;
+const card=(s,m)=>{let a,b='',off=0;
+ if(m<s.a){a=f(s.a)+' 開播';off=1}
+ else if(m>=s.z){a='轉播已結束';off=1}
+ else if(s.t){const c=s.t.filter(r=>r[0]<=m).pop(),n=s.t.find(r=>r[0]>m);a=c[1];b=f(c[0])+' 起'+(n?'，下一組 '+f(n[0])+' '+n[1]:'')}
+ else if(m>=1440&&s.after){a=s.after;b='倒數和煙火後登場'}
+ else if(m>=1440){a='倒數後節目';b='還沒公布由誰演出'}
+ else if(m<s.a+30&&s.n!=='台南'){a=s.l[0];b='開場，之後各組時間沒有公布'}
+ else if(m>=1410){a=s.o?s.l[s.l.length-1].replace(/（.*/,''):'玖壹壹';b='倒數前壓軸，確切時間沒有公布'}
+ else{a='逐組時間沒有公布';b=(s.o?'順序：'+s.l.join('、'):'卡司：'+s.l.join('、'))}
+ return {off,h:`<div class="card${off?' off':''}"><h3>${s.n}</h3><div class="tv">${s.tv}</div><div class="now${a==='逐組時間沒有公布'?' none':''}">${e(a)}</div><small>${e(b)}</small></div>`}};
+const draw=()=>{const L=live()??1140,m=pick??L,cur=pick===null&&L!==null?T.filter(t=>t<=L).pop():null,x0=$('times').scrollLeft;
+ $('nt').textContent='目前時段卡司 ( '+f(m)+' )';
+ $('t-now').setAttribute('aria-pressed',pick===null);
+ $('times').innerHTML=T.map(t=>`<button id="t-${t}" data-m="${t}"${t===cur?' class="cur"':''} aria-pressed="${pick!==null||L===null?t===m:false}">${f(t)}</button>`).join('');
+ $('times').scrollLeft=x0;
+ if(cur&&cur!==last){const b=$('t-'+cur),w=$('times');w.scrollLeft+=b.getBoundingClientRect().left-w.getBoundingClientRect().left-w.clientWidth/2+b.offsetWidth/2}last=cur;
+ $('now').innerHTML=S.map(s=>card(s,m)).sort((x,y)=>x.off-y.off).map(c=>c.h).join('')};
+$('times').onclick=v=>{const b=v.target.closest('button');if(!b)return;const x=$('times').scrollLeft;pick=+b.dataset.m;draw();$('times').scrollLeft=x;$(b.id)?.focus({preventScroll:true})};
+$('t-now').onclick=()=>{pick=last=null;draw()};
+draw();setInterval(draw,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+$('shows').innerHTML=S.map(s=>`<article><h3>${s.n}</h3><div class="tv">${s.tv}</div><small>${e([f(s.a)+' 起',s.x].filter(Boolean).join('；'))}</small><ol>${s.t?s.t.map(r=>`<li><span>${f(r[0])}</span>${e(r[1])}</li>`).join(''):s.u?`<li><span>順序未定</span><div>${e(s.l.join('、'))}</div></li>`:s.l.map((p,i)=>`<li><span>順序 ${i+1}</span>${e(p)}</li>`).join('')+`<li><span>倒數後</span>${e(s.after)}</li>`}</ol></article>`).join('');
+const R=document.documentElement,Q=matchMedia('(prefers-color-scheme:dark)');
+const base=()=>R.dataset.theme==='dark'||R.dataset.theme==='light'?R.dataset.theme:Q.matches?'dark':'light';
+const paint=()=>{const d=(R.dataset.t||base())==='dark';$('theme').innerHTML=(d?'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M7.3 0h1.4v3H7.3zM7.3 13h1.4v3H7.3zM0 7.3h3v1.4H0zM13 7.3h3v1.4h-3zM2 3l1-1 2.1 2.1-1 1zM10.9 11.9l1-1L14 13l-1 1zM13 2l1 1-2.1 2.1-1-1zM4.1 10.9l1 1L3 14l-1-1z"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1a7 7 0 1 0 9 9A6 6 0 0 1 6 1z"/></svg>')+(d?'淺色':'深色');$('theme').setAttribute('aria-label','切換成'+(d?'淺色':'深色'))};
+$('theme').onclick=()=>{const n=(R.dataset.t||base())==='dark'?'light':'dark',same=n===base();
+ if(same)delete R.dataset.t;else R.dataset.t=n;
+ try{same?localStorage.removeItem('nye-theme'):localStorage.setItem('nye-theme',n)}catch{}paint()};
+Q.addEventListener('change',paint);new MutationObserver(paint).observe(R,{attributes:true,attributeFilter:['data-theme']});paint();
+}</script></body></html>
