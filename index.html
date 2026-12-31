@@ -1,4 +1,10 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>跨年轉台表</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>2027跨年卡司｜轉台表</title>
+<meta name="description" content="2027 跨年轉台表：台灣各場直播、各時段與完整卡司，以及日本紅白、韓國 MBC 收看資訊。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nye2027-lineup.pages.dev/">
+<meta property="og:title" content="2027跨年卡司｜轉台表"><meta property="og:description" content="台灣各場直播與卡司，日本紅白、韓國 MBC 收看資訊。">
+<meta property="og:image" content="https://nye2027-lineup.pages.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
@@ -29,6 +35,7 @@ a{color:var(--hot)}
 .info{max-width:860px;border-top:3px solid var(--hot)}.info h3{font-size:22px}.info .when{font-size:23px;font-weight:900;margin:8px 0 0;line-height:1.35}.info p{margin:10px 0 0}.go{display:inline-flex;align-items:center;min-height:44px;margin:14px 10px 0 0;padding:0 18px;border-radius:22px;background:var(--hot);color:var(--on);font-weight:700;text-decoration:none}
 section[data-only]{margin-top:24px}.cast{list-style:none;padding:0;margin-block:0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}.cast.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-block:10px 0}.cast li{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 #stations{padding-top:8px;padding-bottom:0}#stations .scroll{padding-bottom:6px}.one .watch{display:none}.one .grid,.one .shows{grid-template-columns:minmax(0,860px)}
+.shows article.onair{border-top-color:light-dark(#b84a00,#ffb066)}.onair h3 em{font-style:normal;font-size:13px;margin-left:8px;padding:2px 9px;border-radius:11px;background:light-dark(#b84a00,#ffb066);color:light-dark(#fff,#17191c)}#jp-state:empty{display:none}
 #live{padding-top:12px;padding-bottom:0}#live h2{margin-bottom:8px}.frame{container-type:inline-size;max-width:860px}#player{display:block;width:100%;height:calc(56.25cqw + 54px);border:0}.watch{margin-top:12px;min-height:40px}
 </style><script>try{const t=localStorage.getItem("nye-theme");if(t==="light"||t==="dark")document.documentElement.dataset.t=t}catch{}</script></head><body>
 <header><div class="top"><h1>2027跨年卡司</h1><div id="region" role="group" aria-label="切換地區"><button type="button" data-r="tw" aria-pressed="true">台灣</button><button type="button" data-r="jp" aria-pressed="false">日本</button><button type="button" data-r="kr" aria-pressed="false">韓國</button></div><button id="theme" type="button"></button></div><p class="sub" id="updated">資料整理於 12/31 上午，現場可能提前或延後。</p></header>
@@ -44,7 +51,7 @@ section[data-only]{margin-top:24px}.cast{list-style:none;padding:0;margin-block:
 <p><b>主持：</b>珉豪、Karina、道勳</p>
 <a class="go" data-link="mbcOnAir" target="_blank" rel="noopener noreferrer">開啟 MBC 官方 On Air ↗</a><a class="go" data-link="catchplay" target="_blank" rel="noopener noreferrer">CATCHPLAY+ 收看說明 ↗</a>
 <p><small>※ 官方 On Air 僅限韓國地區，海外需自行使用韓國 VPN，並可能需要登入 MBC 帳號。</small></p></article></div></section>
-<section class="up" data-only="jp" hidden><h2>紅白完整出場順序</h2><p class="sub">數字是出場順序，「紅／白」是組別；各段時間為約略值，現場直播可能變動。</p><div class="shows" id="jp-list"></div></section>
+<section class="up" data-only="jp" hidden><h2>紅白完整出場順序</h2><p class="sub">數字是出場順序，「紅／白」是組別；各段時間為約略值，現場直播可能變動。</p><p id="jp-state" aria-live="polite"></p><div class="shows" id="jp-list"></div></section>
 <section class="up" data-only="kr" hidden><h2 id="kr-title">MBC 完整卡司</h2><p class="sub">依字母、韓文字母排列，<b>不是出場順序</b>。完整出場順序尚未公布。</p><ul class="cast" id="kr-cast"></ul><h3>已公布的部分合作舞台</h3><ul class="cast wide" id="kr-collab"></ul></section>
 <section class="tw" style="padding-top:12px"><div class="head"><h2 id="nt">目前時段卡司</h2><button id="t-now" aria-pressed="true">現在</button></div><div class="scroll" id="times"></div><div class="grid" id="now" aria-live="polite"></div></section>
 <section class="up tw"><h2 id="full">各台完整卡司</h2><p class="sub">左欄是表定時間；寫「順序」的只公布先後，沒有公布幾點。</p><div class="shows" id="shows"></div></section>
@@ -53,7 +60,8 @@ let S=[];
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),$=i=>document.getElementById(i);
 const f=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const live=()=>{const m=Math.floor(Date.now()/6e4)+480-Math.floor(Date.UTC(2026,11,31)/6e4);return m>=1080&&m<1500?m:null};
-const T=[];for(let m=1140;m<1500;m+=30)T.push(m);T.splice(T.indexOf(1440)+1,0,1445);
+const now=()=>Math.floor(Date.now()/6e4)+480-Math.floor(Date.UTC(2026,11,31)/6e4);
+const T=[];for(let m=1110;m<1500;m+=30)T.push(m);T.splice(T.indexOf(1440)+1,0,1445);
 let pick=null,last=null,region='tw',sel='all';
 const chosen=()=>S.find(s=>s.id===sel),shown=()=>{const c=chosen();return c?[c]:S};
 const card=(s,m)=>{let a,b='',off=0;
@@ -66,8 +74,12 @@ const card=(s,m)=>{let a,b='',off=0;
  else if(m>=1410){a=s.l[s.l.length-1].replace(/（.*/,'');b='倒數前壓軸，確切時間沒有公布'}
  else{a='逐組時間沒有公布';b=(s.o?'順序：'+s.l.join('、'):'卡司：'+s.l.join('、'))}
  return {off,h:`<div class="card${off?' off':''}"><h3>${e(s.n)}</h3><div class="tv">${e(s.tv)}</div><div class="now${a==='逐組時間沒有公布'?' none':''}">${e(a)}</div><small>${e(b)}</small><div><button type="button" class="watch" data-s="${e(s.id)}" aria-label="看${e(s.n)}直播">▶ 看直播</button></div></div>`}};
-const draw=()=>{const L=live(),m=pick??L??1140,cur=pick===null&&L!==null?T.filter(t=>t<=L).pop():null,x0=$('times').scrollLeft;
- $('nt').textContent=(pick===null&&L===null?'開場時段卡司':'目前時段卡司')+' ( '+f(m)+' )';
+let kohaku=[],kohakuEnd=0;
+const mark=()=>{const t=now(),on=t<kohakuEnd?kohaku.filter(s=>s<=t).length-1:-1;
+ [...$('jp-list').children].forEach((a,i)=>{a.classList.toggle('onair',i===on);const h=a.querySelector('h3');h.querySelector('em')?.remove();if(i===on)h.insertAdjacentHTML('beforeend','<em>現在（約略）</em>')});
+ $('jp-state').textContent=kohakuEnd&&t>=kohakuEnd?'本屆紅白已播畢。':''};
+const draw=()=>{mark();const L=live(),done=pick===null&&now()>=1500,m=pick??L??(done?now():1140),cur=pick===null&&L!==null?T.filter(t=>t<=L).pop():null,x0=$('times').scrollLeft;
+ $('nt').textContent=done?'今年跨年轉播已結束':(pick===null&&L===null?'開場時段卡司':'目前時段卡司')+' ( '+f(m)+' )';
  $('t-now').setAttribute('aria-pressed',pick===null);
  $('times').innerHTML=T.map(t=>`<button id="t-${t}" data-m="${t}"${t===cur?' class="cur"':''} aria-pressed="${pick!==null||L===null?t===m:false}">${f(t)}</button>`).join('');
  $('times').scrollLeft=x0;
@@ -84,6 +96,7 @@ const show=d=>{
  shows=()=>{$('shows').innerHTML=shown().map(s=>`<article><h3>${e(s.n)}</h3><div class="tv">${e(s.tv)}</div><small>${e([f(s.a)+' 起',s.x].filter(Boolean).join('；'))}</small><ol>${s.t?s.t.map(r=>`<li><span>${f(r[0])}</span>${e(r[1])}</li>`).join(''):s.u?`<li><span>順序未定</span><div>${e(s.l.join('、'))}</div></li>`:s.l.map((p,i)=>`<li><span>順序 ${i+1}</span>${e(p)}</li>`).join('')+(s.after?`<li><span>倒數後</span>${e(s.after)}</li>`:'')}</ol></article>`).join('')};
  let n=0;$('jp-list').innerHTML=d.japan.map(b=>`<article><h3>${e(b.title)}</h3><small>${e(b.time)}（台灣時間）</small><ol>${b.list.map(([c,name])=>`<li><span>${c==='紅'||c==='白'?++n+'・'+c:e(c)}</span>${e(name)}</li>`).join('')}</ol></article>`).join('');
  const li=a=>a.map(x=>`<li>${e(x)}</li>`).join('');
+ const clock=t=>min(t.match(/\d\d:\d\d/)[0]);kohaku=d.japan.map(b=>clock(b.time));kohakuEnd=clock(d.japan.at(-1).end||'22:45');
  $('kr-title').textContent=`MBC 完整卡司（${d.korea.cast.length} 組）`;$('kr-cast').innerHTML=li(d.korea.cast);$('kr-collab').innerHTML=li(d.korea.collab);
  $('st').innerHTML=[{id:'all',n:'全部'},...S].map(s=>`<button type="button" data-st="${e(s.id)}">${e(s.n)}</button>`).join('');
  apply()};
@@ -108,11 +121,11 @@ const apply=()=>{const tw=region==='tw',c=tw?chosen():null;
  document.querySelectorAll('#st button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===(c?c.id:'all')));
  shows();if(S.length)draw();
  const w=$('st'),on=w.querySelector('[aria-pressed=true]');if(tw&&on){const r=on.getBoundingClientRect(),q=w.getBoundingClientRect();if(r.left<q.left||r.right>q.right)w.scrollLeft+=r.left-q.left-(q.width-r.width)/2}};
-const keep=()=>history.replaceState(null,'',region!=='tw'?'#'+region:sel!=='all'?'#'+sel:location.pathname+location.search);
+const keep=()=>{const h=region!=='tw'?'#'+region:sel!=='all'?'#'+sel:'';if(h!==location.hash)history.pushState(null,'',h||location.pathname+location.search)};
 const choose=id=>{sel=id;apply();keep()};
 $('st').onclick=v=>{const b=v.target.closest('button');if(b)choose(b.dataset.st)};
 $('region').onclick=v=>{const b=v.target.closest('button');if(!b)return;region=b.dataset.r;apply();keep()};
 const fromHash=()=>{const x=location.hash.slice(1);if(x==='jp'||x==='kr')region=x;else{region='tw';sel=x||'all'}apply()};
-addEventListener('hashchange',fromHash);fromHash();
+addEventListener('hashchange',fromHash);addEventListener('popstate',fromHash);fromHash();
 fetch('link.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>document.querySelectorAll('[data-link]').forEach(a=>{const u=d.official[a.dataset.link];if(/^https:\/\//i.test(u))a.href=u;else a.hidden=true})).catch(()=>document.querySelectorAll('[data-link]').forEach(a=>a.hidden=true));
 }</script></body></html>
