@@ -96,6 +96,17 @@
    "order": "known",
    "lineup": ["Breaking Bad Crew","F.F.O","PALLAS 帕拉斯","理想混蛋","冰球樂團","Karencici","孫淑媚（倒數前）"],
    "afterCountdown": "公館青少年、怕胖團"
+  },
+  {
+   "id": "hl",
+   "name": "花蓮",
+   "tv": "東森超視 33 台",
+   "note": "花蓮觀光粉絲團 Facebook 也有直播",
+   "start": "19:00",
+   "end": "00:30",
+   "order": "known",
+   "lineup": ["ELL&s","沒有才能","洪佩瑜","BARDI","YAPPY","阿卡西檔案局","馬傑森","阿布絲","康士坦的變化球 KST","巫啟賢","溫流 ONEW"],
+   "afterCountdown": "5566"
   }
  ],
  "japan": [

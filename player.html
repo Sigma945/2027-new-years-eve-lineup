@@ -40,7 +40,8 @@ const load=play=>{const {name:who,url:src}=cur.sources[k],v=yid(src);
  $('out').href='https://www.youtube.com/watch?v='+v;
  $('alt').hidden=cur.sources.length<2;
  if(cur.sources.length>1){$('alt').textContent='換來源';$('alt').title='目前：'+who}
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id))};
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id));
+ const t=$('tabs'),on=t.querySelector('[aria-pressed=true]');if(on){const r=on.getBoundingClientRect(),w=t.getBoundingClientRect();if(r.left<w.left||r.right>w.right)t.scrollLeft+=r.left-w.left-(w.width-r.width)/2}};
 const pick=(id,play)=>{if(!C.length)return;const c=C.find(x=>x.id===id)||C[0];if(c===cur)return;cur=c;k=0;load(play)};
 try{C=(await (await fetch('link.json',{cache:'no-cache'})).json()).stations||[]}catch{}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');

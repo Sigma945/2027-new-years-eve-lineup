@@ -5,7 +5,8 @@
   {"id": "hc", "name": "大新竹", "sources": [{"name": "新竹縣政府", "url": "https://www.youtube.com/watch?v=0ha4RoP9cfY"}, {"name": "東森新聞", "url": "https://www.youtube.com/watch?v=qi_4frDdrHA"}]},
   {"id": "tc", "name": "台中水湳", "sources": [{"name": "三立新聞網", "url": "https://www.youtube.com/watch?v=ARreFcj_WFk"}]},
   {"id": "tn", "name": "台南", "sources": [{"name": "TVBS NEWS", "url": "https://www.youtube.com/watch?v=sKKEEsO1cRU"}]},
-  {"id": "lb", "name": "台中麗寶", "sources": [{"name": "三立新聞網", "url": "https://www.youtube.com/watch?v=reytmFj6WWA"}]}
+  {"id": "lb", "name": "台中麗寶", "sources": [{"name": "三立新聞網", "url": "https://www.youtube.com/watch?v=reytmFj6WWA"}]},
+  {"id": "hl", "name": "花蓮", "sources": [{"name": "東森新聞", "url": "https://www.youtube.com/watch?v=nKZtpu-kq9U"}]}
  ],
  "official": {
   "kohaku": "https://www.nhk.or.jp/kouhaku/",
