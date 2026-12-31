@@ -25,12 +25,24 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
  .shows article{border-top:3px solid var(--hot);padding-top:12px}
 ol{list-style:none;margin:10px 0 0;padding:0}ol li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:3px 0}ol span{color:var(--sub);font-variant-numeric:tabular-nums}
 a{color:var(--hot)}
+[hidden]{display:none!important}.top{flex-wrap:wrap;justify-content:flex-start}#theme{margin-left:auto}#region{display:flex;gap:6px}#region button{min-height:38px}@media(max-width:560px){#region{order:3;width:100%}}
+.info{max-width:860px;border-top:3px solid var(--hot)}.info h3{font-size:22px}.info .when{font-size:23px;font-weight:900;margin:8px 0 0;line-height:1.35}.info p{margin:10px 0 0}.go{display:inline-flex;align-items:center;min-height:44px;margin:14px 10px 0 0;padding:0 18px;border-radius:22px;background:var(--hot);color:var(--on);font-weight:700;text-decoration:none}
 #live{padding-top:12px;padding-bottom:0}#live h2{margin-bottom:8px}.frame{container-type:inline-size;max-width:860px}#player{display:block;width:100%;height:calc(56.25cqw + 112px);border:0}.watch{margin-top:12px;min-height:40px}
 </style><script>try{const t=localStorage.getItem("nye-theme");if(t==="light"||t==="dark")document.documentElement.dataset.t=t}catch{}</script></head><body>
-<header><div class="top"><h1>2027跨年卡司</h1><button id="theme" type="button"></button></div><p class="sub">資料整理於 12/31 上午，現場可能提前或延後。</p></header>
-<section id="live"><div><h2>直播</h2><div class="frame"><iframe id="player" src="player.html?embed=1" title="跨年直播播放器" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div></section>
-<section style="padding-top:12px"><div class="head"><h2 id="nt">目前時段卡司</h2><button id="t-now" aria-pressed="true">現在</button></div><div class="scroll" id="times"></div><div class="grid" id="now" aria-live="polite"></div></section>
-<section class="up"><h2>各台完整卡司</h2><p class="sub">左欄是表定時間；寫「順序」的只公布先後，沒有公布幾點。</p><div class="shows" id="shows"></div></section>
+<header><div class="top"><h1>2027跨年卡司</h1><div id="region" role="group" aria-label="切換地區"><button type="button" data-r="tw" aria-pressed="true">台灣</button><button type="button" data-r="jp" aria-pressed="false">日本</button><button type="button" data-r="kr" aria-pressed="false">韓國</button></div><button id="theme" type="button"></button></div><p class="sub" id="updated">資料整理於 12/31 上午，現場可能提前或延後。</p></header>
+<section id="live"><div><h2 id="lt">直播</h2><div class="frame" id="tw-player"><iframe id="player" src="player.html?embed=1" title="跨年直播播放器" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<article class="card info" id="jp" hidden><h3>第 77 回 NHK 紅白歌合戰</h3><div class="when">台灣時間 18:20–22:45</div><small>日本時間 19:20–23:45，中間插播約 5 分鐘新聞</small>
+<p><b>台灣正版收看：</b>第四台 NHK World Premium（需系統業者有提供）；1/1 06:20 重播。</p>
+<p><b>主持：</b>芦田愛菜、堺雅人、二宮和也、鈴木奈穂子<br><b>看點：</b>開場 Aぇ! group，最後一組 Mrs. GREEN APPLE；另有稻葉浩志、玉置浩二、吉田拓郎、YOASOBI、MISIA 等。</p>
+<a class="go" href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener noreferrer">開啟紅白官方網站 ↗</a>
+<p><small>※ NHK 網路直播（NHK ONE）僅限日本國內，使用前需有 NHK 受信契約，台灣無法直接收看。</small></p></article>
+<article class="card info" id="kr" hidden><h3>2026 MBC 歌謠大祭典</h3><div class="when">台灣時間 19:50 開始</div><small>韓國時間 20:50</small>
+<p><b>台灣正版收看：</b>CATCHPLAY+（付費訂閱）、TVBS 歡樂台（42 台）。</p>
+<p><b>主持：</b>珉豪、Karina、道勳<br><b>卡司：</b>aespa、IVE、Stray Kids、ENHYPEN、ATEEZ、ITZY、RIIZE、NMIXX、TWS 等。</p>
+<a class="go" href="https://onair.imbc.com/" target="_blank" rel="noopener noreferrer">開啟 MBC 官方 On Air ↗</a><a class="go" href="https://www.catchplay.com/tw/ed-says/article-5232-eakujuop" target="_blank" rel="noopener noreferrer">CATCHPLAY+ 收看說明 ↗</a>
+<p><small>※ 官方 On Air 僅限韓國地區，海外需自行使用韓國 VPN，並可能需要登入 MBC 帳號。</small></p></article></div></section>
+<section class="tw" style="padding-top:12px"><div class="head"><h2 id="nt">目前時段卡司</h2><button id="t-now" aria-pressed="true">現在</button></div><div class="scroll" id="times"></div><div class="grid" id="now" aria-live="polite"></div></section>
+<section class="up tw"><h2>各台完整卡司</h2><p class="sub">左欄是表定時間；寫「順序」的只公布先後，沒有公布幾點。</p><div class="shows" id="shows"></div></section>
 <script>{
 const S=[
 {n:'台北',tv:'中視、中天綜合台',x:'MOD 也有，01:00 起重播',a:1140,z:1500,o:1,l:['八三夭','5566','THE phoenix（街舞）','Gummy B','孫盛希','小龍女','麋先生 MIXER','FRESUKI（街舞）','戴愛玲','YENA','A-Lin（倒數前壓軸）'],after:'盧廣仲（約 50 分鐘）'},
@@ -74,4 +86,15 @@ $('theme').onclick=()=>{const n=(R.dataset.t||base())==='dark'?'light':'dark',sa
  if(same)delete R.dataset.t;else R.dataset.t=n;
  try{same?localStorage.removeItem('nye-theme'):localStorage.setItem('nye-theme',n)}catch{}paint()};
 Q.addEventListener('change',paint);paint();
+let region='tw',station='';
+const setRegion=r=>{if(r===region)return;const w=$('player').contentWindow;
+ if(region==='tw'){try{station=w.location.hash}catch{}w.location.replace('about:blank')}
+ else if(r==='tw')w.location.replace(new URL('player.html?embed=1'+station,location.href));
+ region=r;const tw=r==='tw';
+ document.querySelectorAll('.tw').forEach(x=>x.hidden=!tw);$('tw-player').hidden=!tw;$('jp').hidden=r!=='jp';$('kr').hidden=r!=='kr';
+ $('lt').textContent=tw?'直播':'收看方式';$('updated').textContent=tw?'資料整理於 12/31 上午，現場可能提前或延後。':'資料整理於 12/31 下午，播出時間以官方公告為準。';
+ document.querySelectorAll('#region button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r))};
+$('region').onclick=v=>{const b=v.target.closest('button');if(!b)return;setRegion(b.dataset.r);history.replaceState(null,'',b.dataset.r==='tw'?location.pathname+location.search:'#'+b.dataset.r)};
+const fromHash=()=>{const r=location.hash.slice(1);setRegion(r==='jp'||r==='kr'?r:'tw')};
+addEventListener('hashchange',fromHash);fromHash();
 }</script></body></html>
